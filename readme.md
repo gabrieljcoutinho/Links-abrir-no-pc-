@@ -1,0 +1,1 @@
+Nescesssário rodar no live serve para rodar o projeto

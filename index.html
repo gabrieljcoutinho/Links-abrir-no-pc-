@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Site Instalável</title>
+
+  <!-- Manifesto PWA -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Ícone para a aba -->
+  <link rel="icon" href="icon-192.png" type="image/png">
+
+  <!-- Cor do tema para barra do navegador -->
+  <meta name="theme-color" content="#000000">
+</head>
+<body>
+  <h1>🚀 Meu Site Instalável</h1>
+  <p>Se o navegador for compatível, você verá a opção de instalar.</p>
+
+  <button id="installBtn" style="display:none;">📥 Instalar App</button>
+
+  <script>
+    // Registrar o Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js')
+        .then(() => console.log("Service Worker registrado com sucesso!"))
+        .catch(err => console.log("Erro ao registrar SW:", err));
+    }
+
+    // Lidar com o evento de instalação
+    let deferredPrompt;
+    const installBtn = document.getElementById('installBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = 'block';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      installBtn.style.display = 'none';
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      console.log(`Instalação: ${outcome}`);
+      deferredPrompt = null;
+    });
+  </script>
+</body>
+</html>
